@@ -2,14 +2,16 @@
 
 A Chrome extension that reads your Slack channels and uses Claude AI to analyze conversations, extract action items, summarize threads, and answer questions about your Slack discussions.
 
+No Slack app or token setup needed — the extension uses your existing Slack browser session.
+
 ## Features
 
-- **Channel Analysis** — Select any channel and analyze the last N messages
-- **Thread Analysis** — Analyze specific threads directly from Slack's web UI
-- **Preset Prompts** — Quick access to common analyses (Summarize, Action Items, Open Questions, Tech Decisions)
+- **Full Channel History** — Fetches last 24 hours of messages via Slack's API using your existing session
+- **Thread Analysis** — Automatically reads thread replies (not just top-level messages)
+- **Preset Prompts** — Summarize, Action Items, Open Questions, Tech Decisions, Blockers & Risks
 - **Custom Prompts** — Ask anything about the conversation
-- **Side Panel** — View longer results in a dedicated side panel with follow-up questions
-- **Content Script** — Floating button on app.slack.com for in-context analysis
+- **Floating Button** — Purple "Analyze" button appears on app.slack.com for quick access
+- **Side Panel** — View longer results with follow-up questions
 
 ## Setup
 
@@ -18,70 +20,48 @@ A Chrome extension that reads your Slack channels and uses Claude AI to analyze 
 1. Open Chrome and go to `chrome://extensions/`
 2. Enable **Developer mode** (top-right toggle)
 3. Click **Load unpacked**
-4. Select the `slack-claude-extension` folder
+4. Select this folder
 
-### 2. Create a Slack App (for the API token)
-
-1. Go to [api.slack.com/apps](https://api.slack.com/apps)
-2. Click **Create New App** → **From scratch**
-3. Name it anything (e.g., "Claude Analyzer") and select your workspace
-4. Go to **OAuth & Permissions** → **User Token Scopes** and add:
-   - `channels:history`
-   - `channels:read`
-   - `groups:history`
-   - `groups:read`
-   - `users:read`
-   - `search:read`
-5. Click **Install to Workspace** and authorize
-6. Copy the **User OAuth Token** (`xoxp-...` or `xoxe.xoxp-...`)
-
-### 3. Get a Claude API Key
-
-1. Go to [console.anthropic.com](https://console.anthropic.com/settings/keys)
-2. Create an API key
-3. Copy it (`sk-ant-...`)
-
-### 4. Configure the Extension
+### 2. Configure LLM Provider
 
 1. Click the extension icon → gear icon (or right-click → Options)
-2. Paste your Slack token and Claude API key
-3. Click **Save Settings**
-4. Use the **Test** buttons to verify both connections
+2. Choose a provider (Anthropic, OpenRouter, or custom)
+3. Paste your API key
+4. Click **Save Settings**
 
 ## Usage
 
-### From the Popup
+1. Go to [app.slack.com](https://app.slack.com) and open any channel
+2. Click the purple **Analyze** button (bottom-right corner)
+3. Select "Last 24 hours + threads" for full history, or "Visible only" for quick analysis
+4. Pick a preset prompt or type your own question
+5. Results appear in an overlay panel
 
-1. Click the extension icon in Chrome toolbar
-2. Select a channel from the dropdown
-3. Choose how many messages to fetch
-4. Pick a preset prompt or write your own
-5. Click **Analyze**
-
-### From Slack Web App
-
-1. Navigate to any channel or thread on [app.slack.com](https://app.slack.com)
-2. Click the floating purple **Analyze** button (bottom-right)
-3. Choose a preset or enter a custom question
-4. Results appear in an overlay panel
+You can also use the extension popup (click the icon in Chrome toolbar) for the same functionality.
 
 ## File Structure
 
 ```
-slack-claude-extension/
-├── manifest.json        — Extension configuration
-├── background.js        — Service worker (API calls)
-├── popup.html/js        — Extension popup UI
-├── sidepanel.html/js    — Side panel for results
-├── content.js           — Content script for Slack web
-├── content-styles.css   — Content script styles
-├── options.html/js      — Settings page
-├── styles.css           — Shared popup/panel styles
+├── manifest.json        — Chrome extension config (Manifest V3)
+├── background.js        — Service worker (Slack API + LLM calls)
+├── content.js           — Content script injected on app.slack.com
+├── content-styles.css   — Styles for the floating UI
+├── popup.html/js        — Extension popup
+├── sidepanel.html/js    — Side panel for longer results
+├── options.html/js      — Settings page (API key config)
+├── styles.css           — Shared styles
 └── icons/               — Extension icons
 ```
 
-## Security Notes
+## How It Works
 
-- API keys are stored locally in `chrome.storage.local` (never sent anywhere except their respective APIs)
-- The extension only communicates with `slack.com` and `api.anthropic.com`
-- No data is collected or shared with third parties
+1. The content script extracts your Slack session token from the browser (you're already logged in)
+2. Uses that token to call Slack's API for full message history and thread replies
+3. Sends the conversation to your configured LLM (Claude/GPT/etc.) for analysis
+4. Displays the result in an overlay or side panel
+
+## Security
+
+- No Slack token is stored — it's extracted fresh from your active session each time
+- LLM API key is stored locally in `chrome.storage.local`
+- No data is sent anywhere except Slack's API and your chosen LLM provider
