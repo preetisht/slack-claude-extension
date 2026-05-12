@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slack Claude - Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sidepanel-container">
+    <header class="header">
+      <h1>Slack Claude Analyzer</h1>
+    </header>
+
+    <div id="analysisSection" class="section">
+      <div id="analysisContent" class="analysis-content">
+        <p class="placeholder">Run an analysis from the popup or the Slack page button to see results here.</p>
+      </div>
+    </div>
+
+    <div class="section follow-up">
+      <h3>Follow-up Question</h3>
+      <div class="follow-up-input">
+        <textarea id="followUpInput" rows="2" placeholder="Ask a follow-up question about this conversation..."></textarea>
+        <button id="followUpBtn" class="primary-btn">Ask</button>
+      </div>
+      <div id="followUpLoading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Thinking...</span>
+      </div>
+      <div id="followUpResult" class="analysis-content hidden"></div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

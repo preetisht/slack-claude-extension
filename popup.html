@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slack Claude Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <h1>Slack Claude Analyzer</h1>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <div id="configWarning" class="warning hidden">
+      <p>LLM API key not configured.</p>
+      <a href="#" id="openOptions">Open Settings</a>
+    </div>
+
+    <div id="notOnSlack" class="warning hidden">
+      <p>Navigate to <a href="https://app.slack.com" target="_blank">app.slack.com</a> first, then use this extension.</p>
+    </div>
+
+    <div id="mainContent" class="hidden">
+      <div class="status-bar">
+        <span id="channelName" class="channel-tag"></span>
+        <span id="msgCount" class="msg-count"></span>
+      </div>
+
+      <div class="field">
+        <label>Message scope</label>
+        <div class="scope-radios">
+          <label><input type="radio" name="scope" value="api" checked> Last 24 hours + threads (via API)</label>
+          <label><input type="radio" name="scope" value="visible"> Visible messages only (quick)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="promptInput">What do you want to know?</label>
+        <textarea id="promptInput" rows="3" placeholder="e.g. Summarize the key decisions, List action items, What questions are still open?"></textarea>
+      </div>
+
+      <div class="presets">
+        <button class="preset-btn" data-prompt="Summarize the key points and decisions from this conversation.">Summarize</button>
+        <button class="preset-btn" data-prompt="List all action items and who is responsible for each.">Action Items</button>
+        <button class="preset-btn" data-prompt="What questions were raised and are any still unanswered?">Open Questions</button>
+        <button class="preset-btn" data-prompt="What are the key technical decisions and their rationale?">Tech Decisions</button>
+      </div>
+
+      <button id="analyzeBtn" class="primary-btn">Analyze</button>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Analyzing...</span>
+      </div>
+
+      <div id="results" class="results hidden">
+        <div class="results-header">
+          <h3>Analysis</h3>
+        </div>
+        <div id="analysisContent" class="analysis-content"></div>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

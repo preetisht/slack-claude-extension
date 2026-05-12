@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slack Claude Analyzer - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="header">
+      <h1>Slack Claude Analyzer — Settings</h1>
+    </header>
+
+    <div class="section">
+      <h2>LLM Provider</h2>
+      <div class="field">
+        <label for="llmProvider">Provider</label>
+        <select id="llmProvider">
+          <option value="anthropic">Anthropic (Claude API)</option>
+          <option value="openrouter">OpenRouter (multi-model access)</option>
+          <option value="openai-compatible">Custom OpenAI-compatible endpoint</option>
+        </select>
+      </div>
+
+      <div id="providerHelp" class="help-text"></div>
+
+      <div class="field">
+        <label for="llmApiKey">API Key</label>
+        <input type="password" id="llmApiKey" placeholder="">
+        <button class="toggle-visibility" data-target="llmApiKey">Show</button>
+      </div>
+
+      <div id="baseUrlField" class="field hidden">
+        <label for="llmBaseUrl">Base URL</label>
+        <input type="text" id="llmBaseUrl" placeholder="https://api.example.com/v1">
+      </div>
+
+      <div class="field">
+        <label for="llmModel">Model</label>
+        <select id="llmModel"></select>
+      </div>
+
+      <div class="field">
+        <label for="customModel">Or enter model ID manually</label>
+        <input type="text" id="customModel" placeholder="Leave empty to use dropdown selection">
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Test Connection</h2>
+      <div class="test-buttons">
+        <button id="testLlm" class="secondary-btn">Test LLM</button>
+        <button id="listModels" class="secondary-btn">List Available Models</button>
+      </div>
+      <div id="testResult" class="test-result hidden"></div>
+    </div>
+
+    <div class="section">
+      <h2>How It Works</h2>
+      <p class="help-text">
+        This extension reads messages directly from the Slack web page you're viewing.
+        No Slack API token needed — just open <a href="https://app.slack.com" target="_blank">app.slack.com</a>, 
+        navigate to any channel or thread, and click the purple Analyze button.
+      </p>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary-btn">Save Settings</button>
+      <span id="saveStatus" class="save-status hidden">Saved!</span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
